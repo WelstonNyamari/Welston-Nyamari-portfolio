@@ -2,49 +2,217 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <title>Welston Nyamari|Portfolio</title>
-  <meta name="description" content="personal portfolio of Welston Nyamari,Physics and computer Studies at Masinde Muliro University.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welston Nyamari | Portfolio</title>
+  <meta name="description" content="Personal portfolio of Welston Nyamari, Bachelor of Education (Science) student in Physics and Computer Studies at Masinde Muliro University (MMUST).">
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
+    html {
+      scroll-behavior: smooth;
+    }
     body {
       font-family: Arial, sans-serif;
       background: #0b1220;
       color: white;
       line-height: 1.6;
-    } 
-    .card {
+    }
+
+    /* Navigation Bar */
+    nav {
       background: #111B2e;
-      padding: 20px;
-      margin: 20px auto;
-      max-width: 600px;
-      border-radius: 10px;
-    } a {
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo {
+      font-weight: bold;
+      font-size: 1.1rem;
       color: #4ade80;
     }
-    </style>
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover {
+      color: #4ade80;
+    }
+
+    /* Dropdown Menu */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .dropdown-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-family: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .dropdown-btn:hover {
+      color: #4ade80;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      background: #1e293b;
+      min-width: 190px;
+      border-radius: 8px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+      padding: 8px 0;
+      z-index: 101;
+    }
+    .dropdown-content a {
+      display: block;
+      padding: 10px 16px;
+      color: white;
+    }
+    .dropdown-content a:hover {
+      background: #0b1220;
+      color: #4ade80;
+    }
+    .dropdown:hover .dropdown-content,
+    .dropdown.active .dropdown-content {
+      display: block;
+    }
+
+    /* Main Content */
+    header {
+      text-align: center;
+      padding: 50px 20px 20px;
+    }
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+    .card {
+      background: #111B2e;
+      padding: 25px;
+      margin: 20px auto;
+      max-width: 650px;
+      border-radius: 10px;
+      scroll-margin-top: 80px;
+    }
+    h2 {
+      color: #4ade80;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 6px;
+    }
+    h3 {
+      margin-top: 15px;
+      margin-bottom: 5px;
+      font-size: 1.05rem;
+    }
+    .card a {
+      color: #4ade80;
+      text-decoration: none;
+    }
+    .card a:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
-  <body>
-    <h1>Hello,I'm Welston Nyamari!</h1>
-    <p>welcome to my personal portfolio website.</p>
-    <div class="card">
-      <h2>About Me</h2>
-      <p>I am a Physics and computer Studies student at Masinde Muliro University with an interest in programming ,technology,science, and education. </p>
+<body>
+
+  <!-- Top Navigation Interface -->
+  <nav>
+    <div class="logo">Welston Nyamari</div>
+    <ul class="nav-links">
+      <li><a href="#background">Background</a></li>
+      <li><a href="#education">Education</a></li>
+      <li class="dropdown" id="projectDropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown()">Projects ▾</button>
+        <div class="dropdown-content">
+          <a href="#web-projects">Websites</a>
+          <a href="#coding-projects">Programming</a>
+          <a href="#physics-projects">Physics Work</a>
+        </div>
+      </li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Greeting -->
+  <header>
+    <h1>Hello, I'm Welston Nyamari!</h1>
+    <p>Welcome to my personal portfolio website.</p>
+  </header>
+
+  <!-- Background Section -->
+  <div class="card" id="background">
+    <h2>Background</h2>
+    <p>I am a passionate student and aspiring educator and developer with a strong interest in programming, technology, science, and education. I enjoy building practical web tools and exploring how computer science and physics solve real-world problems.</p>
+  </div>
+
+  <!-- Education Section -->
+  <div class="card" id="education">
+    <h2>Education</h2>
+    <h3>Masinde Muliro University of Science and Technology (MMUST)</h3>
+    <p><strong>Bachelor of Education (Science)</strong> — Physics & Computer Studies</p>
+    <p><em>Focus areas: Physics, computer science, software development, and STEM education.</em></p>
+  </div>
+
+  <!-- Projects Section -->
+  <div class="card" id="projects">
+    <h2>My Projects</h2>
+
+    <div id="web-projects">
+      <h3>1. Websites</h3>
+      <p>Personal portfolio website built with HTML, CSS, and JavaScript, hosted on GitHub Pages.</p>
     </div>
-    <div class="card">
-      <h2>My Projects</h2>
-      <p> Here I will showcase my websites, programming projects, and physics work.</p>
+
+    <div id="coding-projects">
+      <h3>2. Programming Projects</h3>
+      <p>Coming soon: Python scripts, automation tools, and coursework applications.</p>
     </div>
-    <div class="card">
-      <h2>Contact Me</h2>
-      <p>Email: nyamariwelston@gmail.com
-      Phone: 0119342399</p>
+
+    <div id="physics-projects">
+      <h3>3. Physics Work</h3>
+      <p>Coming soon: Computational physics simulations and lab data analysis.</p>
     </div>
-  </body>
+  </div>
+
+  <!-- Contact Section -->
+  <div class="card" id="contact">
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:nyamariwelston@gmail.com">nyamariwelston@gmail.com</a></p>
+    <p>Phone: <a href="tel:+254119342399">0119342399</a></p>
+  </div>
+
+  <!-- Mobile Dropdown Script -->
+  <script>
+    function toggleDropdown() {
+      document.getElementById("projectDropdown").classList.toggle("active");
+    }
+    window.onclick = function(event) {
+      if (!event.target.matches('.dropdown-btn')) {
+        document.getElementById("projectDropdown").classList.remove("active");
+      }
+    }
+  </script>
+
+</body>
 </html>
 
       
